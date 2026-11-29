@@ -11,7 +11,8 @@ module "openvpn" {
   instance_ssh_key               = var.ssh_public_key_default_user
 
   metadatas                      = {
-    environment = "dev"
+    environment = "dev",
+    app = "openvpn"
   }
   depends_on = [module.network_dev,openstack_networking_secgroup_rule_v2.secgroup_openvpn_rule_v4]
 }

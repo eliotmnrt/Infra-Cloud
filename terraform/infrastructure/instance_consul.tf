@@ -9,5 +9,6 @@ module "consul" {
 
   metadatas                      = {
     environment = "dev"
+    app = "consul"
   }
 }
