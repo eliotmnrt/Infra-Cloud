@@ -116,7 +116,7 @@
   loop:
     - { regex: ';user nobody', value: 'user nobody' }
     - { regex: ';group nogroup', value: 'group nogroup' }
-    - { regex: ';push "redirect-gateway def1 bypass-dhcp"', value: 'push "redirect-gateway def1 bypass-dhcp"' }
+    - { regex: ';push "redirect-gateway def1 bypass-dhcp"', value: 'push "route 10.0.1.0 255.255.255.0"' }
     - { regex: 'cert server.crt', value: 'cert server_{{ vpn_server_name }}.crt' }             
     - { regex: 'key server.key', value: 'key server_{{ vpn_server_name }}.key' }
     - { regex: ';topology subnet', value: 'topology subnet' }
@@ -164,7 +164,7 @@
     chain: POSTROUTING
     rule_num: "1"
     source: 10.8.0.0/24
-    out_interface: ens3
+    out_interface: enp3s0
     jump: MASQUERADE
 
 - name: add iptables rule input tun0
@@ -178,7 +178,7 @@
   ansible.builtin.iptables:
     chain: FORWARD
     rule_num: "1"
-    in_interface: ens3
+    in_interface: enp3s0
     out_interface: tun0
     jump: ACCEPT 
 
@@ -187,14 +187,14 @@
     chain: FORWARD
     rule_num: "1"
     in_interface: tun0
-    out_interface: ens3
+    out_interface: enp3s0
     jump: ACCEPT
 
 - name: add iptables rule input port openvpn
   ansible.builtin.iptables:
     chain: INPUT
     rule_num: "1"
-    in_interface: ens3  
+    in_interface: enp3s0  
     jump: ACCEPT 
     protocol: udp
     destination_port: "1194"

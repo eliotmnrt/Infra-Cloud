@@ -1,5 +1,5 @@
 module "openvpn" {
-  source                         = "./modules/instance"
+  source                         = "../modules/instance"
   instance_name                  = "openvpn"
   instance_count                 = 1
   instance_keypair               = openstack_compute_keypair_v2.ssh_public_key.name
