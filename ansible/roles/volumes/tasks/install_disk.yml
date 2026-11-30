@@ -3,6 +3,21 @@
     fstype: ext4
     dev: "{{ item.disk }}"
 
+- name: "create group {{ item.owner }}"
+  ansible.builtin.group:
+    name: "{{ item.owner }}"
+    system: yes
+    state: present
+  when: item.owner is defined and item.owner | length > 0
+
+- name: "create user {{ item.owner }}"
+  ansible.builtin.user:
+    name: "{{ item.owner }}"
+    system: yes
+    shell: /sbin/nologin
+    state: present
+  when: item.owner is defined and item.owner | length > 0
+
 - name: ensure mount point exists
   ansible.builtin.file:
     path: "{{ item.path }}"

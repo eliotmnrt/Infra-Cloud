@@ -9,3 +9,11 @@
   roles:
     - volumes
     - consul
+    - dns
+
+- name: consul_agent
+  hosts: all, !meta-app_consul
+  become: true
+  roles:
+    - consul
+    - dns

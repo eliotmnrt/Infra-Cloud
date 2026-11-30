@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/dns
+- name: restart_dnsmasq
+  systemd:
+    name: dnsmasq
+    state: restarted
+    enabled: yes

@@ -142,6 +142,8 @@
     - "proto udp4"
     - "verb 3"
     - "log-append /var/log/openvpn.log"
+    - "dns server 1 address 10.8.0.1"
+    - "dns server 1 resolve-domains consul"
   notify: restart openvpn
 
 - name: Configuration IP forwarding
