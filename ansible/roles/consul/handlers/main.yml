@@ -1,0 +1,10 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/consul
+
+- name: reload_daemon_and_restart_consul
+  ansible.builtin.systemd:
+    daemon_reload: yes
+    name: consul
+    state: restarted
+    enabled: yes
