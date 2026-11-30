@@ -6,6 +6,7 @@ module "consul" {
   instance_security_groups       = ["consul", "ssh-internal", "default"]
   instance_network_internal      = var.network_internal_dev
   instance_ssh_key               = var.ssh_public_key_default_user
+  instance_volumes_count         = 1
 
   metadatas                      = {
     environment = "dev"

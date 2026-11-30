@@ -1,0 +1,30 @@
+- name: create ext4 File System
+  ansible.builtin.filesystem:
+    fstype: ext4
+    dev: "{{ item.disk }}"
+
+- name: ensure mount point exists
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+
+- name: get filesystem UUID
+  ansible.builtin.command: blkid -s UUID -o value {{ item.disk }}
+  register: __volumes_uuid_disk
+  changed_when: false
+
+- name: mount filesystem (and persist in fstab)
+  ansible.posix.mount:
+    path: "{{ item.path }}"
+    src: "UUID={{ __volumes_uuid_disk.stdout }}"
+    fstype: ext4
+    opts: rw,nofail,noatime,auto
+    state: mounted
+
+- name: set ownership on mounted volume
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner | default('root') }}"
+    group: "{{ item.owner | default('root') }}"
+    mode: "0750"
