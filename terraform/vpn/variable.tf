@@ -50,3 +50,8 @@ variable "vpn_user_list" {
   type    = list(string)
   default = ["eliot", "user22"]
 }
+
+variable "default_user" {
+  type    = string
+  default = "ansible"
+}

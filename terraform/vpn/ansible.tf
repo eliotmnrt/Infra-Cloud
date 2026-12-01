@@ -9,7 +9,7 @@ resource "null_resource" "openvpn_server" {
       echo > /tmp/openvpn.ini;
       echo "[openvpn]" | tee -a /tmp/openvpn.ini;
       echo "srv-openvpn ansible_host=${module.openvpn.instance_external_ip[0]}" | tee -a /tmp/openvpn.ini;
-      ANSIBLE_CONFIG=../../ansible/ansible.cfg ansible-playbook -u ansible -i /tmp/openvpn.ini  ../../ansible/playbook_openvpn_server.yml;
+      ANSIBLE_CONFIG=../../ansible/ansible.cfg ansible-playbook -u ${var.default_user} -e users_default_account=${var.default_user} -i /tmp/openvpn.ini  ../../ansible/playbook_openvpn_server.yml;
       rm -f /tmp/openvpn.ini;
     EOT
   }
@@ -28,7 +28,7 @@ resource "null_resource" "create_new_vpn_client" {
       echo > /tmp/openvpn.ini;
       echo "[openvpn]" | tee -a /tmp/openvpn.ini;
       echo "srv-openvpn ansible_host=${module.openvpn.instance_external_ip[0]}" | tee -a /tmp/openvpn.ini;
-      ANSIBLE_CONFIG=../../ansible/ansible.cfg ansible-playbook -u ansible -i /tmp/openvpn.ini  -e vpn_user_list=${each.value} ../../ansible/playbook_openvpn_client.yml;
+      ANSIBLE_CONFIG=../../ansible/ansible.cfg ansible-playbook -u ${var.default_user} -e users_default_account=${var.default_user} -i /tmp/openvpn.ini  -e vpn_user_list=${each.value} ../../ansible/playbook_openvpn_client.yml;
       rm -f /tmp/openvpn.ini;
     EOT
   }

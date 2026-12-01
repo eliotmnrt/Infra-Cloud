@@ -1,0 +1,29 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/users
+- name: Add admin users
+  ansible.builtin.include_tasks: adminusers.yml
+  with_fileglob:
+  - "./users/*.yml"
+
+- name: users list
+  ansible.builtin.set_fact:
+    user_list: [ "{{ users_default_account }}" ]
+
+- name: users list
+  ansible.builtin.set_fact:
+    user_list:  "{{ [ item | basename | regex_replace('.yml$', '') ] + user_list }}"
+  with_fileglob:
+  - "./users/*.yml"
+
+- name: change allowed users in sshd_config
+  ansible.builtin.copy:
+    content: "AllowUsers {{ user_list | join(' ') }}"
+    dest: /etc/ssh/sshd_config.d/allowusers.conf
+    owner: root
+    group: root
+    mode: 0640
+    validate: sshd -t -f %s
+  notify: restart_sshd
+
+- meta: flush_handlers

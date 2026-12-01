@@ -7,6 +7,7 @@ module "consul" {
   instance_network_internal      = var.network_internal_dev
   instance_ssh_key               = var.ssh_public_key_default_user
   instance_volumes_count         = 1
+  instance_default_user          = var.default_user
 
   metadatas                      = {
     environment = "dev"

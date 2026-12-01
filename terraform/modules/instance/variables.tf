@@ -80,3 +80,7 @@ variable "instance_volumes_type" {
   type    = string
   default = "CEPH_1_perf1"
 }
+
+variable "instance_default_user" {
+  type    = string
+}

@@ -1,0 +1,6 @@
+password: password
+sudo_nopass: false
+use_sudo: true
+custom_bashrc: true
+ssh_public_key: |
+  ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEVv1OUIU5g2f9gvKf0LHtI8aENEza8L//M6fhMFlgiQ eliot@DESKTOP-JV7M8IB  

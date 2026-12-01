@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/users
+- name: restart_sshd
+  ansible.builtin.systemd:
+    name: ssh
+    state: restarted

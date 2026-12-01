@@ -10,6 +10,7 @@ module "openvpn" {
   public_floating_ip             = true
   instance_internal_fixed_ip     = "10.0.1.1"
   instance_ssh_key               = var.ssh_public_key_default_user
+  instance_default_user          = var.default_user
 
   metadatas                      = {
     environment = "dev",

@@ -45,3 +45,8 @@ variable "metadatas" {
     "environment" = "dev"
   }
 }
+
+variable "default_user" {
+  type    = string
+  default = "ansible"
+}
