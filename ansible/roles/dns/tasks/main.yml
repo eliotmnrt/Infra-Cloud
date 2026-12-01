@@ -3,7 +3,7 @@
 # tasks file for roles/dns
 - name: Install utils
   ansible.builtin.apt:
-    name: dnsmasq,dnsutils
+    name: dnsmasq
     state: present
     update_cache: yes
     cache_valid_time: 3600
@@ -38,7 +38,7 @@
   notify: restart_dnsmasq
 
 - name: dnsmasq started
-  systemd:
+  ansible.builtin.systemd:
     name: dnsmasq
     state: started
     enabled: true

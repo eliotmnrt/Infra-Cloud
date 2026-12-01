@@ -53,6 +53,8 @@
     - "verify-x509-name server_{{ vpn_server_name }} name"
     - "dh none"
     - "verb 3"
+    - "dns server 1 address 10.8.0.1"
+    - "dns server 1 resolve-domains consul"
   loop_control:
     loop_var: lines
 
