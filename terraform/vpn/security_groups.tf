@@ -70,8 +70,8 @@ resource "openstack_networking_secgroup_rule_v2" "secgroup_all_internal_rule_tcp
   direction         = "ingress"
   ethertype         = "IPv4"
   protocol          = "tcp"
-  port_range_min    = 1
-  port_range_max    = 65535
+  port_range_min    = 0
+  port_range_max    = 0
   remote_ip_prefix  = var.network_subnet_cidr
   security_group_id = openstack_networking_secgroup_v2.all_internal.id
 }
@@ -80,8 +80,8 @@ resource "openstack_networking_secgroup_rule_v2" "secgroup_all_internal_rule_udp
   direction         = "ingress"
   ethertype         = "IPv4"
   protocol          = "udp"
-  port_range_min    = 1
-  port_range_max    = 65535
+  port_range_min    = 0
+  port_range_max    = 0
   remote_ip_prefix  = var.network_subnet_cidr
   security_group_id = openstack_networking_secgroup_v2.all_internal.id
 }

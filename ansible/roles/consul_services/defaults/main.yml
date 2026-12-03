@@ -1,0 +1,5 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/consul_services
+consul_services: ""
+consul_service_remove: ""

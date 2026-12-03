@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/consul_services
+- name: reload_consul
+  ansible.builtin.systemd:
+    name: consul
+    state: reloaded
+  when: consul_services is defined and consul_services | length > 0
