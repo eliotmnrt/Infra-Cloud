@@ -3,7 +3,7 @@ module "openvpn" {
   instance_name                  = "openvpn"
   instance_count                 = 1
   instance_keypair               = openstack_compute_keypair_v2.ssh_public_key.name
-  instance_security_groups       = [openstack_networking_secgroup_v2.openvpn.name, openstack_networking_secgroup_v2.ssh.name, openstack_networking_secgroup_v2.consul.name, "default"]
+  instance_security_groups       = [openstack_networking_secgroup_v2.openvpn.name, openstack_networking_secgroup_v2.ssh.name, openstack_networking_secgroup_v2.consul.name, "default", "node_exporter"]
   instance_network_internal      = var.network_internal_dev
   instance_network_external_name = var.network_external_name
   instance_network_external_id   = var.network_external_id
@@ -16,5 +16,5 @@ module "openvpn" {
     environment = "dev",
     app = "openvpn"
   }
-  depends_on = [module.network_dev,openstack_networking_secgroup_rule_v2.secgroup_openvpn_rule_v4]
+  depends_on = [module.network_dev,openstack_networking_secgroup_rule_v2.secgroup_openvpn_rule_v4, openstack_networking_secgroup_v2.node_exporter]
 }

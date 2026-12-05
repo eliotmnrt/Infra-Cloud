@@ -3,14 +3,14 @@
     fstype: ext4
     dev: "{{ item.disk }}"
 
-- name: "create group {{ item.owner }}"
+- name: "create group {{ item.owner | default('none') }}"
   ansible.builtin.group:
     name: "{{ item.owner }}"
     system: yes
     state: present
   when: item.owner is defined and item.owner | length > 0
 
-- name: "create user {{ item.owner }}"
+- name: "create user {{ item.owner | default('none') }}"
   ansible.builtin.user:
     name: "{{ item.owner }}"
     system: yes

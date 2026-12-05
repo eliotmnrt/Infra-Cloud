@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/vmagent
+- name: restart_vmagent
+  ansible.builtin.systemd:
+    name: vmagent
+    state: restarted

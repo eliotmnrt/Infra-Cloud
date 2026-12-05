@@ -168,3 +168,19 @@ resource "openstack_networking_secgroup_rule_v2" "secgroup_consul_wlan_udp" {
   remote_ip_prefix  = var.network_subnet_cidr
   security_group_id = openstack_networking_secgroup_v2.consul.id
 }
+
+
+resource "openstack_networking_secgroup_v2" "node_exporter" {
+  name        = "node_exporter"
+  description = "node_exporter"
+}
+
+resource "openstack_networking_secgroup_rule_v2" "secgroup_node_exporter" {
+  direction         = "ingress"
+  ethertype         = "IPv4"
+  protocol          = "tcp"
+  port_range_min    = 9100
+  port_range_max    = 9100
+  remote_ip_prefix  = var.network_subnet_cidr
+  security_group_id = openstack_networking_secgroup_v2.node_exporter.id
+}
