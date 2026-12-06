@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/vmetrics
+- name: restart_vmetrics
+  ansible.builtin.systemd:
+    name: vmetrics
+    state: restarted
