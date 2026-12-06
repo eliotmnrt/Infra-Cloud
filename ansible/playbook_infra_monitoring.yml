@@ -7,6 +7,15 @@
     vmetrics_dir_disk_data: "/data"
     volumes_disks:
       - { disk: '/dev/sdb', path: '{{ vmagent_dir_disk_data }}' }
+    
+    vault_grafana_admin_password: !vault |
+      $ANSIBLE_VAULT;1.1;AES256
+      61333664313166643437333230633932323030366164663734646663613961633761303931303364
+      6238353865333839666235623531373465343861373734650a626636383062313463643461656338
+      61383061663036616431633964643134646431383734376633386537306161376538376665383662
+      3261636165316230310a366530383362643830326636636134656637393635343261313637643362
+      3532
+    grafana_admin_password: "{{ vault_grafana_admin_password }}"
     consul_services:
       - {
         name: "vmagent",
@@ -22,8 +31,16 @@
         interval: "20s",
         port: 8428
         }
+      - {
+        name: "grafana",
+        type: "http",
+        check_target: "http://127.0.0.1:3000",
+        interval: "20s",
+        port: 3000
+        }
   roles:
   - volumes
-  - vmagent
-  - vmetrics
+  - monitoring/vmagent
+  - monitoring/vmetrics
+  - monitoring/grafana
   - consul_services

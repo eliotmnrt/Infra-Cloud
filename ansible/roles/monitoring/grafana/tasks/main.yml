@@ -1,0 +1,62 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/monitoring/grafana
+
+- name: install gpg
+  ansible.builtin.apt:
+    name: gnupg,software-properties-common
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: add gpg key
+  ansible.builtin.apt_key:
+    url: "https://packages.grafana.com/gpg.key"
+    validate_certs: yes
+
+- name: add repository
+  ansible.builtin.apt_repository:
+    repo: "deb https://packages.grafana.com/oss/deb stable main"
+    state: present
+    validate_certs: yes
+
+- name: install grafana
+  ansible.builtin.apt:
+    name: grafana
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: change admin user
+  ansible.builtin.lineinfile:
+    path: /etc/grafana/grafana.ini
+    regexp: "{{ item.before }}"
+    line: "{{ item.after }}"
+  with_items:
+  - { before: "^;admin_user = admin", after: "admin_user = {{ grafana_admin_user }}"}
+  - { before: "^;admin_password = admin", after: "admin_password = {{ grafana_admin_password }}"}
+
+- name: start service grafana-server
+  ansible.builtin.systemd:
+    name: grafana-server
+    state: started
+    enabled: yes
+
+- name: wait for service up
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:3000"
+    status_code: 200
+  register: __result
+  until: __result.status == 200
+  retries: 120
+  delay: 1
+
+- name: change admin password for grafana gui
+  ansible.builtin.command: >
+    grafana cli
+    --homepath /usr/share/grafana
+    --config /etc/grafana/grafana.ini
+    admin reset-admin-password {{ grafana_admin_password }}
+  register: __command_admin
+  changed_when: "'successfully' in __command_admin.stdout"
+  no_log: true

@@ -30,5 +30,5 @@
     #- os_hardening
     #- ssh_hardening
     - dns
-    - node_exporter
+    - monitoring/node_exporter
 
