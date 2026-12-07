@@ -16,6 +16,12 @@
       3261636165316230310a366530383362643830326636636134656637393635343261313637643362
       3532
     grafana_admin_password: "{{ vault_grafana_admin_password }}"
+    grafana_prometheus_address: "vmetrics.service.consul:8428"
+    grafana_datasources:
+      - {name: "VictoriaMetrics", type: "prometheus"} 
+    grafana_dashboards:
+      - { label: "node-exporter", json: "https://raw.githubusercontent.com/rfrail3/grafana-dashboards/master/prometheus/node-exporter-full.json" }
+
     consul_services:
       - {
         name: "vmagent",

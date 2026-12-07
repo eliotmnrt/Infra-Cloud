@@ -3,3 +3,7 @@
 # defaults file for roles/monitoring/grafana
 grafana_admin_user: "posekk"
 grafana_admin_password: "qsdfg"
+grafana_datasources:
+  - {name: "", type: ""} 
+grafana_dashboards:
+  - { label: "", json: "" }

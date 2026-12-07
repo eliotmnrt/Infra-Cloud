@@ -60,3 +60,22 @@
   register: __command_admin
   changed_when: "'successfully' in __command_admin.stdout"
   no_log: true
+
+
+# ansible-galaxy collection install community.grafana
+- name: add victoriametrics datasource
+  ansible.builtin.grafana_datasource:
+    name: "{{ item.name }}"
+    grafana_url: "http://127.0.0.1:3000"
+    grafana_user: "{{ grafana_admin_user }}"
+    grafana_password: "{{ grafana_admin_password }}"
+    org_id: "1"
+    ds_type: "{{ item.type }}"
+    ds_url: "http://{{ grafana_prometheus_address }}"
+  loop: "{{ grafana_datasources }}"
+  changed_when: false
+  ignore_errors: true
+
+- name: "Create dashboards"
+  ansible.builtin.include_tasks: create_dashboard.yml
+  loop: "{{ grafana_dashboards }}"
