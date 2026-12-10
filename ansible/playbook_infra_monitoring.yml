@@ -42,7 +42,14 @@
         type: "http",
         check_target: "http://127.0.0.1:3000",
         interval: "20s",
-        port: 3000
+        port: 3000,
+        tags: [
+          "traefik.enable=true",
+          "traefik.http.routers.router-grafana.entrypoints=http",
+          "traefik.http.routers.router-grafana.rule=Host(`grafanatest2.duckdns.org`)",
+          "traefik.http.routers.router-grafana.service=grafana",
+          #"traefik.http.routers.router-grafana.middlewares=auth@file"
+          ]
         }
   roles:
   - volumes

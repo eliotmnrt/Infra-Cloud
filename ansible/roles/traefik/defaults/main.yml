@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/traefik
+traefik_version:  3.8.0
+traefik_user: traefik
+traefik_group: "{{ traefik_user }}"
+traefik_dir_conf: /etc/traefik
+traefik_dir_bin: /usr/local/bin
+traefik_dir_log: /var/log/traefik
+traefik_tls_mail: e@gmail.com
+traefik_tls_resolver: certs_gen
+traefik_consul_catalog: http://consul.service.consul:8500

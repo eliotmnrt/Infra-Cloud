@@ -1,0 +1,9 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for roles/traefik
+- name: restart_traefik
+  ansible.builtin.systemd:
+    name: traefik
+    state: restarted
+    enabled: true
+    daemon_reload: true

@@ -1,0 +1,24 @@
+- name: Traefik setup
+  become: yes
+  hosts: meta-app_traefik
+  
+  vars:
+
+    consul_services:
+      - {
+        name: "traefik_dashboard",
+        type: "http",
+        target: "http://127.0.0.1:8080/dashboard",
+        interval: "10s",
+        port: 8080
+        }
+      - {
+        name: "traefik_metrics",
+        type: "http",
+        target: "http://127.0.0.1:9200/metrics",
+        interval: "10s",
+        port: 9200
+        }
+  roles:
+  - traefik
+  - consul_services
