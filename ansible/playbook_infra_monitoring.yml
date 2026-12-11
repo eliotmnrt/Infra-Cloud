@@ -10,11 +10,11 @@
     
     vault_grafana_admin_password: !vault |
       $ANSIBLE_VAULT;1.1;AES256
-      61333664313166643437333230633932323030366164663734646663613961633761303931303364
-      6238353865333839666235623531373465343861373734650a626636383062313463643461656338
-      61383061663036616431633964643134646431383734376633386537306161376538376665383662
-      3261636165316230310a366530383362643830326636636134656637393635343261313637643362
-      3532
+      62376230333138303938613663326437343730316332393936393535383634633130346536393462
+      3931616531393161353935323633363564653836303561660a313837643835663434346230396462
+      32366435346131316137663733323938613231613665656263386134373165313463373835323032
+      3663343838333437640a353433393235663134323039393062313733376539346564303436623861
+      3930
     grafana_admin_password: "{{ vault_grafana_admin_password }}"
     grafana_prometheus_address: "vmetrics.service.consul:8428"
     grafana_datasources:
@@ -35,7 +35,15 @@
         type: "http",
         check_target: "http://127.0.0.1:8428",
         interval: "20s",
-        port: 8428
+        port: 8428,
+        tags: [
+          "traefik.enable=true",
+          "traefik.http.routers.router-vmetrics.entrypoints=http,https",
+          "traefik.http.routers.router-vmetrics.rule=Host(`vmetricstest2.duckdns.org`)",
+          "traefik.http.routers.router-vmetrics.service=vmetrics",
+          "traefik.http.routers.router-vmetrics.middlewares=auth@file,to_https@file",
+          "traefik.http.routers.router-vmetrics.tls.certresolver=certs_gen"
+          ]
         }
       - {
         name: "grafana",
@@ -45,10 +53,11 @@
         port: 3000,
         tags: [
           "traefik.enable=true",
-          "traefik.http.routers.router-grafana.entrypoints=http",
+          "traefik.http.routers.router-grafana.entrypoints=http, https",
           "traefik.http.routers.router-grafana.rule=Host(`grafanatest2.duckdns.org`)",
           "traefik.http.routers.router-grafana.service=grafana",
-          #"traefik.http.routers.router-grafana.middlewares=auth@file"
+          "traefik.http.routers.router-grafana.middlewares=auth@file,to_https@file,secure_headers@file", 
+          "traefik.http.routers.router-grafana.tls.certresolver=certs_gen"
           ]
         }
   roles:
